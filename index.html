@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>業務處獎金制度說明｜顧問（普專）・高專・中階主管</title>
+<meta name="claude:search" content="業務處獎金制度的圖表說明頁，比較業務顧問、高專與中階主管的獎金計算方式。包含各案件類型獎金對照表、代租累進級距、主管達成率對應季獎金的階梯圖，2027 年新制與維持舊制的對照、社宅空租懲罰級距，以及制度優缺點分析、主管增量制改革建議、2027 主管獎金新制設計（低標 2,500 萬、高標 2,700 萬）與新舊制試算比較，與待確認事項。白底表格與色塊卡片的內部制度說明文件。">
+<style>
+  :root{
+    --ink:#1f2a37; --muted:#5b6675; --line:#e3e7ec; --bg:#f6f7f9; --card:#fff;
+    --c1:#2563a8; --c1s:#e8f0fa;   /* 顧問 */
+    --c2:#0f7a6c; --c2s:#e4f4f1;   /* 高專 */
+    --c3:#7a4bb0; --c3s:#f1ebf8;   /* 主管 */
+    --chg:#b45309; --chgs:#fff4e5; /* 116 調整 */
+    --warn:#b42318; --warns:#fdecea;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;line-height:1.6;font-size:15px}
+  .wrap{max-width:1080px;margin:0 auto;padding:32px 24px 64px}
+  h1{font-size:26px;margin:0 0 4px}
+  h2{font-size:20px;margin:40px 0 12px;padding-left:10px;border-left:5px solid var(--ink)}
+  h3{font-size:16px;margin:18px 0 8px}
+  .sub{color:var(--muted);font-size:13px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:12px 0}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(max-width:820px){.grid3,.grid2{grid-template-columns:1fr}}
+  .role{border-top:5px solid}
+  .role.r1{border-top-color:var(--c1)} .role.r2{border-top-color:var(--c2)} .role.r3{border-top-color:var(--c3)}
+  .role h3{margin-top:0}
+  .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;margin-right:4px;white-space:nowrap}
+  .t1{background:var(--c1s);color:var(--c1)} .t2{background:var(--c2s);color:var(--c2)} .t3{background:var(--c3s);color:var(--c3)}
+  .tchg{background:var(--chgs);color:var(--chg);font-weight:700}
+  .twarn{background:var(--warns);color:var(--warn)}
+  .tnew{background:var(--chg);color:#fff;font-weight:700}
+  .told{background:#eef0f3;color:#4b5563;border:1px solid #d5dae1}
+  .keep{background:#f4f5f7;border:1px solid #dde1e6;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:13px;color:#4b5563}
+  table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+  th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+  th{background:#f0f2f5;font-weight:700}
+  th.h1{background:var(--c1s);color:var(--c1)} th.h2{background:var(--c2s);color:var(--c2)}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .formula{font-family:Consolas,"Microsoft JhengHei",monospace;background:#f4f5f7;border-radius:6px;padding:2px 6px;white-space:nowrap}
+  .eff{color:var(--muted);font-size:12px}
+  .chg{background:var(--chgs);border:1px solid #f3d3a8;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:13px}
+  .chg b{color:var(--chg)}
+  .note{font-size:13px;color:var(--muted)}
+  .flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+  .flow .step{flex:1;min-width:150px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px}
+  .flow .arrow{align-self:center;color:var(--muted);font-size:20px}
+  .step b{display:block;font-size:14px}
+  .tier{display:flex;height:46px;border-radius:8px;overflow:hidden;font-size:13px;color:#fff;font-weight:700}
+  .tier div{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25}
+  .coef{display:flex;gap:10px;flex-wrap:wrap}
+  .coef div{flex:1;min-width:140px;text-align:center;border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff}
+  .coef div b{display:block;font-size:22px}
+  .big{font-size:22px;font-weight:700}
+  .ex{background:#fafbfc;border:1px dashed #cfd6de;border-radius:8px;padding:10px 14px;font-size:14px}
+  ol.q li{margin:6px 0}
+  .legend{font-size:12px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+  svg text{font-family:"Microsoft JhengHei",sans-serif}
+  #mchart,#cchart{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .scrollhint{display:none;font-size:12px;color:var(--muted);margin-top:4px;text-align:center}
+  @media(max-width:640px){
+    body{font-size:14px}
+    .wrap{padding:18px 12px 48px}
+    h1{font-size:21px}
+    h2{font-size:18px;margin:30px 0 10px}
+    .card{padding:14px 12px}
+    table{font-size:13px}
+    .card[style*="overflow-x"] table{min-width:620px}
+    .card[style*="overflow-x"]::after{content:"← 表格可左右滑動 →";display:block;text-align:center;font-size:12px;color:var(--muted);padding:4px 0;position:sticky;left:0}
+    th,td{padding:6px 7px!important}
+    .formula{white-space:normal;word-break:break-all}
+    #mchart svg,#cchart svg{min-width:680px}
+    .tier{height:auto;min-height:46px;font-size:11px}
+    .flow .arrow{display:none}
+    .flow .step{min-width:100%}
+    .big{font-size:19px}
+    .scrollhint{display:block}
+  }
+  @media print{body{background:#fff;font-size:12px}.wrap{padding:0}.card{break-inside:avoid}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>業務處獎金制度說明</h1>
+<div class="sub">對象：業務顧問（普專）・高專・中階主管　｜　現行＝115 年度（2026）制度<br>
+2027（116 年度）標註：<span class="tag tnew">新制</span>＝處長確認之 2027 變動　<span class="tag told">維持舊制</span>＝2027 不變<br>
+資料來源：《簽呈｜業務處組織調整及獎金制度修訂案》（115/1/1 起實施）、《業務處主管獎金規則_簡易版_v5》、業務處處長留言</div>
+
+<!-- ================= 一覽 ================= -->
+<h2>一、三種職級一頁看懂</h2>
+<div class="grid3">
+  <div class="card role r1">
+    <h3><span class="tag t1">業務顧問（普專）</span></h3>
+    <div><b>工作重點：</b>開發包租代管物件、四大服務推廣進件</div>
+    <div><b>獎金邏輯：</b>依案件類型 × 屋主簽約年限係數，抽成比例較低（多為 10%～12%）</div>
+    <div><b>考核：</b>每季 ≥12 件為基本指標；&lt;7 件為低績效（每月追蹤，不適任資遣）</div>
+    <div><b>晉升：</b>日曆年度累計 40 件 → 高級顧問</div>
+  </div>
+  <div class="card role r2">
+    <h3><span class="tag t2">高專（承攬人員）</span></h3>
+    <div><b>來源：</b>代租業務新人轉正、或有經驗者直接以承攬簽約</div>
+    <div><b>獎金邏輯：</b>抽成比例高，公式多為 <span class="formula">× 0.95 × 分成%</span>，代租採累進級距</div>
+    <div><b>考核：</b>115 年起一同參加季考核，未達成者解除承攬契約</div>
+  </div>
+  <div class="card role r3">
+    <h3><span class="tag t3">中階主管</span></h3>
+    <div><b>獎金邏輯：</b>依團隊「綜合達成率」對照倍率，<b>季獎金基底 7.5 萬</b>（年 30 萬）</div>
+    <div><b>綜合達成率：</b>件數 65% + 營業額 35%</div>
+    <div><b>結算：</b>每季預發，年底依全年重算多退少補</div>
+    <div class="keep"><span class="tag told">維持舊制</span>2027 變動清單未列入主管獎金；先前提過的「改用帶財力」尚未定案</div>
+  </div>
+</div>
+
+<h3>人員路徑與考核門檻</h3>
+<div class="flow">
+  <div class="step"><b>代租業務新人</b>3 個月定期勞動契約<br>第 1 月底：檢核本職學能<br>第 2 月：累積業績 15 萬 或 30 件委託，未達資遣</div>
+  <div class="arrow">→</div>
+  <div class="step"><b>轉為高專（承攬）</b>滿 3 個月轉正<br>早鳥：滿 2 個月且業績達 15 萬，主管核准可提前轉正</div>
+  <div class="arrow">｜</div>
+  <div class="step"><b>業務顧問</b>面試通過・2 週教育訓練考核後獨立作業<br>季考核 ≥12 件；&lt;7 件為低績效</div>
+  <div class="arrow">→</div>
+  <div class="step"><b>高級顧問</b>試用期滿後銜接之日曆年度內累計 40 件（含包租、代管、社宅各 ≥10 件）<br>35～39 件可延長一季補足</div>
+</div>
+
+<!-- ================= 屋主係數 ================= -->
+<h2>二、共通參數：屋主簽約年限係數</h2>
+<div class="card">
+  <div class="coef">
+    <div>簽約 2 年以下<b>× 1.0</b></div>
+    <div>簽約 2～3 年<b>× 1.5</b></div>
+    <div>簽約 3 年以上<b>× 2.0</b></div>
+  </div>
+  <p class="note" style="margin:10px 0 0">適用於代租代管、合作拆帳等案件。屋主簽越久，業務獎金越高 → 鼓勵開發長約物件。</p>
+</div>
+
+<!-- ================= 對照表 ================= -->
+<h2>三、顧問（普專）vs 高專：各案件類型獎金對照</h2>
+<div class="card" style="padding:0;overflow-x:auto">
+<table>
+  <thead>
+    <tr><th style="width:15%">案件類型</th><th class="h1" style="width:31%">業務顧問（普專）</th><th class="h2" style="width:31%">高專</th><th style="width:23%">發放方式 / 2027</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>代租代管</b></td>
+      <td><span class="formula">一年代管費 × 係數 × 10%</span></td>
+      <td><span class="formula">一年代管費 × 係數 × 0.95 × 25%</span><div class="eff">實際約 23.75%</div></td>
+      <td>現行：分 6 個月發放<div class="chg"><span class="tag tnew">新制</span>改為分 3 期發放（計算公式不變）</div></td>
+    </tr>
+    <tr>
+      <td><b>包租代管</b><br><span class="eff">淨利潤制</span></td>
+      <td><span class="formula">月利潤 × 12 × 10%</span></td>
+      <td><span class="formula">月利潤 × 12 × 0.95 × 25%</span><div class="eff">實際約 23.75%</div></td>
+      <td>現行：分 6 個月發放<div class="chg"><span class="tag tnew">新制</span>改為分 3 期發放（計算公式不變）</div></td>
+    </tr>
+    <tr>
+      <td><b>合作拆帳</b></td>
+      <td><span class="formula">5,000 × 係數</span><div class="eff">5,000／7,500／10,000</div></td>
+      <td><span class="formula">5,000 × 2 × 係數</span><div class="eff">10,000／15,000／20,000</div></td>
+      <td>每件計<div class="keep"><span class="tag told">維持舊制</span>處長與冠宇討論後，先維持不變</div></td>
+    </tr>
+    <tr>
+      <td><b>社會住宅</b></td>
+      <td>第 5 期前：維持舊制<br>第 5 期起：依附件一（見第五節）</td>
+      <td>成交獎金：<span class="formula">公告開發費＋媒合費 × 0.95 × 60%</span><div class="eff">實際約 57%</div>
+          每月管理費獎金：<span class="formula">公告包管費＋代管費 × 0.95 × 25%</span><div class="eff">實際約 23.75%</div></td>
+      <td>公司收到補助款之次月發放；租約失效／解約即停發<div class="chg"><span class="tag tnew">新制</span>空租懲罰：依起租天數將媒合獎金打折（見下圖）</div><div class="keep" style="margin-top:4px"><span class="tag told">維持舊制</span>其餘計算方式、附件一金額</div></td>
+    </tr>
+    <tr>
+      <td><b>代租</b><br><span class="eff">仲介服務費</span></td>
+      <td><span class="formula">每月實收仲介服務費 × 12%</span><br>不另計每月責任額<br>入職 3 個月內累積業績達 30 萬 → 另提撥 8% 里程碑獎金</td>
+      <td>當月業績累進級距（見下圖）<br>當月業績 &gt; 4 萬：另補助 3,000 元廣告補助金</td>
+      <td>按月結算<div class="keep"><span class="tag told">維持舊制</span></div></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p class="note">包租「月利潤」依簽呈原文：終端租金之空窗期的 20% − 各類成本（含租金成本、裝修月攤提、仲介費等）。「0.95」為簽呈公式中的固定係數，文件未說明用途。</p>
+
+<h3>高專「代租」累進級距（當月實收仲介服務費）</h3>
+<div class="card">
+  <div class="tier">
+    <div style="flex:10;background:#6fb5aa">0～10 萬<br>× 0.95 × 60% ≈ 57%</div>
+    <div style="flex:20;background:#2f9384">10～30 萬<br>× 0.95 × 70% ≈ 66.5%</div>
+    <div style="flex:12;background:#0f6a5e">30 萬以上<br>× 0.95 × 75% ≈ 71.25%</div>
+  </div>
+  <div class="ex" style="margin-top:12px">
+    <b>試算：高專當月業績 35 萬</b><br>
+    10 萬 × 57% = 57,000　＋　20 萬 × 66.5% = 133,000　＋　5 萬 × 71.25% = 35,625　＋　廣告補助 3,000<br>
+    ＝ <span class="big">228,625 元</span>　<span class="eff">（同 35 萬業績，業務顧問依 12% 為 42,000 元）</span>
+  </div>
+</div>
+
+<h3>試算：代租代管案件（一年代管費 6 萬、屋主簽 3 年以上 × 2.0）</h3>
+<div class="grid2">
+  <div class="card"><span class="tag t1">業務顧問</span><br>60,000 × 2.0 × 10% = <span class="big">12,000</span><br>
+    <span class="note">現行分 6 個月：每月 2,000　→　<span class="tag tnew">2027 新制</span> 分 3 期：每期 4,000</span></div>
+  <div class="card"><span class="tag t2">高專</span><br>60,000 × 2.0 × 0.95 × 25% = <span class="big">28,500</span><br>
+    <span class="note">現行分 6 個月：每月 4,750　→　<span class="tag tnew">2027 新制</span> 分 3 期：每期 9,500</span></div>
+</div>
+
+<!-- ================= 主管 ================= -->
+<h2>四、中階主管獎金（現行 115 年度）</h2>
+<div class="card">
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:0">計算步驟</h3>
+      <ol style="margin:0;padding-left:20px">
+        <li>營業額達成率 ＝ 實際營業額 ÷ 目標營業額</li>
+        <li>件數達成率 ＝ 實際新案件數 ÷ 目標件數</li>
+        <li><b>綜合達成率 ＝ 件數 × 65% ＋ 營業額 × 35%</b></li>
+        <li>對照下表取得倍率</li>
+        <li>偏科檢查：任一達成率 &lt; 45% → 倍率再 × 0.9</li>
+        <li><b>季獎金 ＝ 75,000 × 倍率</b>（年度 30 萬 ÷ 4）</li>
+        <li>年底依全年數字重算，多退少補</li>
+      </ol>
+    </div>
+    <div>
+      <h3 style="margin-top:0">115 年度團隊目標</h3>
+      <table>
+        <tr><th>團隊總營業額</th><td class="num">2,610 萬</td></tr>
+        <tr><th>新案件數</th><td class="num">180 件／年</td></tr>
+        <tr><th>件數季分配</th><td>Q1 36・Q2 50・Q3 50・Q4 44</td></tr>
+      </table>
+      <p class="note">營業額＝仲介費＋社宅媒合費＋社宅管理費；件數＝社宅新件＋代租代管＋包租＋合作系列。</p>
+    </div>
+  </div>
+
+  <h3>綜合達成率 → 季獎金</h3>
+  <div id="mchart"></div><div class="scrollhint">← 圖表可左右滑動 →</div>
+  <div class="legend">
+    <span><i style="background:#c9cfd6"></i>無獎金（&lt;50% 紅線）</span>
+    <span><i style="background:#b7a3d3"></i>未達標（階梯式）</span>
+    <span><i style="background:#7a4bb0"></i>達標以上（每多 5% 倍率 +0.1，季多 7,500）</span>
+  </div>
+
+  <div class="ex" style="margin-top:14px">
+    <b>處長舉例（第三季）：</b>營業額達成率 70.5%、件數達成率 68.9%<br>
+    綜合 ＝ 68.9% × 65% ＋ 70.5% × 35% ≈ 69.5% → 落在 65%～69% 級距，倍率 0.5<br>
+    季獎金 ＝ 75,000 × 0.5 ＝ <span class="big">37,500 元</span>
+  </div>
+  <div class="keep" style="margin-top:12px"><span class="tag told">維持舊制</span>處長的 2027 變動清單未列入主管獎金，暫依上述現行規則；先前提過的「改用帶財力計算」尚未定案。</div>
+</div>
+
+<!-- ================= 社宅附件 ================= -->
+<h2>五、社宅獎金</h2>
+<h3><span class="tag tnew">新制</span>2027 社宅空租懲罰：依起租天數調整媒合獎金</h3>
+<div class="card">
+  <div class="tier">
+    <div style="flex:30;background:#0f7a6c">30 天（含）以內起租<br>媒合獎金 100%</div>
+    <div style="flex:30;background:#d08a2e">31～60 天（含）起租<br>媒合獎金打對折 50%</div>
+    <div style="flex:30;background:#b42318">超過 60 天起租<br>媒合獎金歸零 0%</div>
+  </div>
+  <div class="ex" style="margin-top:12px">
+    <b>試算：原本可領媒合獎金 10,000 元</b><br>
+    第 25 天起租 → 10,000 元　｜　第 45 天起租 → 5,000 元　｜　第 75 天起租 → 0 元
+  </div>
+  <p class="note" style="margin:10px 0 0">目的：讓業務在意物件盡快出租，減少公司空租期的租金損失。起租天數的起算日、是否只扣媒合費部分（開發費不扣），以及是否同樣適用顧問的附件一提撥獎金，請見第七節的待確認事項。</p>
+</div>
+
+<h3><span class="tag told">維持舊制</span>業務顧問第 5 期起提撥獎金（簽呈附件一）</h3>
+<p class="note">提撥獎金 ＝ 認列業績 × 12%。單位：元。</p>
+<div class="card" style="padding:0;overflow-x:auto">
+<table>
+  <thead>
+    <tr><th rowspan="2">案件</th><th rowspan="2">類別</th><th colspan="2" class="num">新進件</th><th colspan="2" class="num">既有租賃件</th><th colspan="2" class="num">續約／轉期件</th><th rowspan="2" class="num">每月提撥</th></tr>
+    <tr><th class="num">認列業績</th><th class="num">提撥獎金</th><th class="num">認列業績</th><th class="num">提撥獎金</th><th class="num">認列業績</th><th class="num">提撥獎金</th></tr>
+  </thead>
+  <tbody>
+    <tr><th colspan="9">台北市</th></tr>
+    <tr><td rowspan="2">包租</td><td>弱勢戶</td><td class="num">19,200</td><td class="num">2,304</td><td class="num">9,600</td><td class="num">1,152</td><td class="num">4,800</td><td class="num">576</td><td class="num">320</td></tr>
+    <tr><td>一般戶</td><td class="num">16,800</td><td class="num">2,016</td><td class="num">8,400</td><td class="num">1,008</td><td class="num">4,200</td><td class="num">504</td><td class="num">240</td></tr>
+    <tr><td rowspan="2">代管</td><td>弱勢戶</td><td class="num">12,800</td><td class="num">1,536</td><td class="num">6,400</td><td class="num">768</td><td class="num">3,200</td><td class="num">384</td><td class="num">192</td></tr>
+    <tr><td>一般戶</td><td class="num">9,600</td><td class="num">1,152</td><td class="num">4,800</td><td class="num">576</td><td class="num">2,400</td><td class="num">288</td><td class="num">136</td></tr>
+    <tr><th colspan="9">新北市</th></tr>
+    <tr><td rowspan="2">包租</td><td>弱勢戶</td><td class="num">17,600</td><td class="num">2,112</td><td class="num">8,800</td><td class="num">1,056</td><td class="num">4,400</td><td class="num">528</td><td class="num">288</td></tr>
+    <tr><td>一般戶</td><td class="num">15,200</td><td class="num">1,824</td><td class="num">7,600</td><td class="num">912</td><td class="num">3,800</td><td class="num">456</td><td class="num">208</td></tr>
+    <tr><td rowspan="2">代管</td><td>弱勢戶</td><td class="num">11,200</td><td class="num">1,344</td><td class="num">5,600</td><td class="num">672</td><td class="num">2,800</td><td class="num">336</td><td class="num">176</td></tr>
+    <tr><td>一般戶</td><td class="num">8,000</td><td class="num">960</td><td class="num">4,000</td><td class="num">480</td><td class="num">2,000</td><td class="num">240</td><td class="num">120</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ================= 2027 ================= -->
+<h2>六、2027（116 年度）新舊制總覽</h2>
+<p class="note">依處長 2027 年變動清單整理。清單沒提到的項目一律視為維持舊制。</p>
+<div class="card" style="padding:0;overflow-x:auto">
+<table>
+  <thead><tr><th style="width:11%">2027</th><th style="width:20%">項目</th><th style="width:30%">現行（2026）</th><th style="width:27%">2027 做法</th><th>影響對象</th></tr></thead>
+  <tbody>
+    <tr><td><span class="tag tnew">新制</span></td><td><b>包租、代管獎金發放期數</b></td><td>分 6 個月發放</td><td>改為分 3 期發放，計算公式與總額不變</td><td><span class="tag t1">顧問</span><span class="tag t2">高專</span></td></tr>
+    <tr><td><span class="tag tnew">新制</span></td><td><b>月冠軍、季冠軍</b></td><td>文件中未載明現行規則</td><td>改用「帶財力」計算</td><td><span class="tag t1">顧問</span><span class="tag t2">高專</span></td></tr>
+    <tr><td><span class="tag tnew">新制</span></td><td><b>社宅空租懲罰</b></td><td>無；只有解約時停發</td><td>30 天（含）內起租：媒合獎金全額；31～60 天：打對折；超過 60 天：歸零</td><td><span class="tag t1">顧問</span><span class="tag t2">高專</span></td></tr>
+    <tr><td><span class="tag told">維持舊制</span></td><td><b>合作拆帳</b></td><td>顧問 5,000 × 係數；高專 10,000 × 係數</td><td>不變（處長與冠宇討論後決定）</td><td><span class="tag t1">顧問</span><span class="tag t2">高專</span></td></tr>
+    <tr><td><span class="tag told">維持舊制</span></td><td><b>中階主管獎金</b></td><td>綜合達成率（件數 65%＋營業額 35%）對照倍率，季基底 7.5 萬</td><td>清單未列入，暫不變；改用帶財力計算尚未定案</td><td><span class="tag t3">中階主管</span></td></tr>
+    <tr><td><span class="tag told">維持舊制</span></td><td><b>各案件獎金計算公式</b></td><td>代租代管、包租、社宅、代租各自的比例與屋主年限係數</td><td>不變（只有發放期數和社宅媒合獎金有調整）</td><td><span class="tag t1">顧問</span><span class="tag t2">高專</span></td></tr>
+    <tr><td><span class="tag told">維持舊制</span></td><td><b>代租獎金</b></td><td>顧問 12%＋里程碑 8%；高專累進級距＋廣告補助</td><td>不變</td><td><span class="tag t1">顧問</span><span class="tag t2">高專</span></td></tr>
+    <tr><td><span class="tag told">維持舊制</span></td><td><b>考核與晉升</b></td><td>季考核 12 件、低績效 7 件、高級顧問年 40 件</td><td>不變</td><td><span class="tag t1">顧問</span><span class="tag t2">高專</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ================= 分析 ================= -->
+<h2>七、制度優缺點分析</h2>
+<div class="card" style="border-left:5px solid var(--c3)">
+  <b>結論：</b>第一線（顧問、高專）的獎金和每件案子、實收金額直接掛鉤，結構清楚。問題集中在<b>主管獎金</b>：主管領的是「達成目標的比例」，不是「比去年多做了多少」；基底固定 30 萬，和公司多賺多少沒有關係。所以主管看不出「多做一塊，自己能多拿多少」。2027 變動清單沒有動到主管獎金，這是目前最大的缺口。
+</div>
+
+<h3>優點</h3>
+<div class="card" style="padding:0;overflow-x:auto">
+<table>
+  <thead><tr><th style="width:12%">層級</th><th style="width:30%">優點</th><th>說明</th></tr></thead>
+  <tbody>
+    <tr><td>第一線</td><td>用實收金額算，收到錢才發</td><td>代租依實收服務費；社宅在補助款入帳的次月才發，公司不必先墊錢</td></tr>
+    <tr><td>第一線</td><td>屋主簽約年限係數</td><td>屋主簽 3 年以上乘 2 倍，鼓勵開發長約，收入比較穩</td></tr>
+    <tr><td>第一線</td><td>包租用淨利潤計算</td><td>業務會在意成本和空窗期，不是只衝營收</td></tr>
+    <tr><td>第一線</td><td>高專代租採累進比例</td><td>業績越高抽成越高，對頂尖業務有吸引力</td></tr>
+    <tr><td>第一線</td><td><span class="tag tnew">2027</span>社宅空租懲罰</td><td>依起租天數分三段，規則簡單好懂，直接把空租成本反映到業務獎金</td></tr>
+    <tr><td>主管</td><td>雙指標、偏科打折、封頂、紅線</td><td>防止只顧單一指標，也控制公司成本上限</td></tr>
+    <tr><td>主管</td><td>每季預發、年底重算</td><td>有即時回饋，最後仍以全年表現為準</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>缺點：主管獎金</h3>
+<div class="card">
+<ol class="q" style="margin:0">
+  <li><b>只看目標達成率，不看增量。</b>營業額包含社宅管理費、既有代管費這類每月固定進來的收入，主管沒開發新案也能拿到一部分達成率。<br>
+    <span class="eff">舉例（假設數字）：團隊營業額 2,100 萬、件數 125 件，綜合達成率約 73%，可拿 0.75 倍、年 22.5 萬；就算跟去年一模一樣、零成長，照樣能領。目標由處長每年訂定，主管也會傾向把目標壓低。</span></li>
+  <li><b>級距斷層太大，容易被操作。</b>69% 對應 0.5 倍、70% 對應 0.75 倍，差 1% 一季就差 18,750 元。80%～89%、90%～99% 則是同一段內多做也不會多拿。容易出現把案子挪到下一季、卡門檻的情況。</li>
+  <li><b>件數權重 65%，但每一件價值差很多。</b>新北社宅一般戶代管新進件只認列 8,000 元，一件包租的年化利潤可能是它的好幾倍，在件數上卻都算 1 件，會鼓勵衝量而非衝利潤。</li>
+  <li><b>獎金和公司賺多少脫鉤。</b>基底固定 30 萬、封頂 60 萬，跟團隊人數或貢獻毛利無關，主管算不出獎金從哪裡來——這就是「獎勵不明確」的根本原因。</li>
+  <li><b>年底退回金額可能很大。</b>Excel 分季試算範例：前三季已預發 15 萬，全年重算只該拿 4.5 萬，年底要退 10.5 萬，實務上難收回、也傷士氣。</li>
+  <li><b>中階、高階主管沒有區分，也沒有管理面指標。</b>新人轉正率、人員留任、解約率、空租率等帶團隊的成果都沒反映在獎金裡。</li>
+</ol>
+</div>
+
+<h3>缺點：第一線</h3>
+<div class="card">
+<ol class="q" style="margin:0">
+  <li><b>高專代租成本偏高。</b>最高抽成約 71.25%，再加 3,000 元廣告補助，公司在這塊毛利很薄，建議回頭算實際毛利率。</li>
+  <li><b>合作拆帳固定 5,000 元一件。</b>不論案子金額大小都一樣；2027 決定維持，之後可考慮改依公司實際分得金額計算。</li>
+  <li><b><span class="tag tnew">2027</span>改 3 期後，扣回空間變小。</b>發得快、激勵效果好，但若包租或代管案在第 4～6 個月才出狀況，獎金已經發完。建議第 3 期附條件（例如入住或履約滿 X 個月才發）。</li>
+  <li><b><span class="tag tnew">2027</span>空租懲罰的寫法。</b>以「罰款」形式風險較高；顧問若屬雇傭關係，預扣工資可能牴觸勞基法。建議寫成「獎金發放條件」，並請則斌確認。</li>
+</ol>
+</div>
+
+<!-- ================= 改革 ================= -->
+<h2>八、改革方向建議：主管改為增量制</h2>
+
+<h3>1. 先定義「帶財力」，讓它本身就只算增量</h3>
+<p class="note" style="margin-top:0">2027 冠軍已確定改用帶財力，建議順勢把口徑定為「<b>新簽案件的年化貢獻 − 流失</b>」，之後主管獎金也能沿用同一把尺。</p>
+<div class="card" style="padding:0;overflow-x:auto">
+<table>
+  <thead><tr><th style="width:25%">案件類型</th><th>計入的帶財力</th></tr></thead>
+  <tbody>
+    <tr><td>代管</td><td>一年代管費</td></tr>
+    <tr><td>包租</td><td>月利潤 × 12</td></tr>
+    <tr><td>社宅</td><td>開發費＋媒合費＋一年管理費</td></tr>
+    <tr><td>代租</td><td>實收服務費</td></tr>
+    <tr><td>合作拆帳</td><td>公司實際分得金額</td></tr>
+    <tr><td>減項</td><td>本期解約、到期未續約案件的年化金額</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="note">這樣既有案件每月固定進來的收入不會被重複計算，算出來的就是真正的增量。</p>
+
+<h3>2. 主管獎金改為三層結構</h3>
+<div class="card">
+  <div style="text-align:center;margin-bottom:12px"><span class="formula" style="font-size:15px;white-space:normal">主管獎金 ＝ 門檻 × ［ 淨新增帶財力 × 累進分潤率 ］ × 管理指標加減碼（±20%）</span></div>
+  <div class="flow">
+    <div class="step"><b>① 門檻：守住既有</b>團隊流失率 ≤ Y%，且淨新增 &gt; 0，才有增量獎金</div>
+    <div class="arrow">→</div>
+    <div class="step"><b>② 累進分潤</b>例：淨新增 A 以下 3%、A～B 5%、B 以上 7%（示意，需用實際毛利校準）。主管能自己算出「多簽一件包租多拿多少」</div>
+    <div class="arrow">→</div>
+    <div class="step"><b>③ 管理指標加減碼</b>新人轉正率、人員留任、空租率／解約率，獎勵「帶團隊」本身</div>
+  </div>
+</div>
+
+<h3>3. 中階、高階主管分開設計</h3>
+<div class="card" style="padding:0;overflow-x:auto">
+<table>
+  <thead><tr><th style="width:18%">項目</th><th>中階主管</th><th>高階主管（處長）</th></tr></thead>
+  <tbody>
+    <tr><td>主要指標</td><td>自己團隊的淨新增帶財力</td><td>全業務處的淨新增帶財力，以及扣掉獎金成本後的貢獻毛利</td></tr>
+    <tr><td>管理指標</td><td>新人轉正、組員留任</td><td>整體人均產值、流失率</td></tr>
+    <tr><td>獎金來源</td><td>增量毛利的固定比例</td><td>業務處增量毛利的固定比例（另設獎金池）</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="note">主管獎金來自增量毛利的固定比例：公司多賺，主管才多拿，成本自然跟著獲利走。</p>
+
+<h3>4. 技術面一起修掉的問題</h3>
+<div class="card">
+<ul style="margin:0;padding-left:20px">
+  <li><b>消除斷層：</b>若仍保留達成率，50%～100% 改為連續（線性）計算，不用級距。</li>
+  <li><b>改為年度累計發放：</b>第 N 季發放 ＝ 年初至今累計應得 − 已發金額（不足記 0）；或每季先發 70%、保留 30% 到年底。兩種都能避免年底大額退回。</li>
+  <li><b>基準線不要每年完全重設：</b>例如今年基準 ＝ 去年基準 ＋ 去年增量的 50%，避免今年衝高、明年目標跟著暴增。</li>
+</ul>
+</div>
+
+<h3>5. 推動步驟</h3>
+<div class="flow">
+  <div class="step"><b>① 定義口徑、抓資料</b>財務端主導：寫清楚帶財力與流失定義，用 2026 實際資料逐月算出各團隊淨新增</div>
+  <div class="arrow">→</div>
+  <div class="step"><b>② 用 2026 資料回測</b>新舊制並排試算每位主管獎金與公司總成本，再決定分潤率與門檻 A、B</div>
+  <div class="arrow">→</div>
+  <div class="step"><b>③ 2027 Q1 雙軌試行</b>照舊制發放，同步公布新制試算，讓主管先看懂、提意見</div>
+  <div class="arrow">→</div>
+  <div class="step"><b>④ 2027 Q2 正式上路</b>另擬簽呈，連同 3 期扣回條件、空租懲罰法務意見一併送出</div>
+</div>
+<p class="note">第 ② 步回測是關鍵：沒有實際數字，分潤率和門檻都只能用猜的。</p>
+
+<!-- ================= 2027 試算 ================= -->
+<h2>九、2027 主管獎金新制設計：低標 2,500 萬／高標 2,700 萬</h2>
+<div class="card" style="border-left:5px solid var(--c3)">
+  <b>結論：</b>以 2026 實績約 2,000 萬為基準，新制把獎金集中在「低標到高標」這一段。<b>達到低標 2,500 萬領 33 萬，比舊制多 3 萬以上；達到高標 2,700 萬領 53 萬，比舊制多 18～23 萬。</b>超過低標後，每多 100 萬業績主管就多拿 10 萬（舊制只多約 2.4 萬）。代價是業績低於 2,450 萬時，新制會比舊制少，這正是「只獎勵增量」的設計。
+</div>
+
+<h3>新制獎金規則（建議）</h3>
+<div class="card">
+  <div style="text-align:center;margin-bottom:12px"><span class="formula" style="font-size:15px;white-space:normal">主管年度獎金 ＝ （2027 業績 − 2026 基準 2,000 萬）× 分段分潤率，封頂 70 萬</span></div>
+  <div class="tier" style="height:58px">
+    <div style="flex:300;background:#d9c7ef;color:#3b2463">增量 0～300 萬<br>（2,000～2,300 萬）× 5%</div>
+    <div style="flex:200;background:#9b74c9">增量 300～500 萬<br>（到低標 2,500 萬）× 9%</div>
+    <div style="flex:200;background:#b45309">增量 500～700 萬<br>（低標→高標 2,700 萬）× 10%</div>
+    <div style="flex:170;background:#7c2d12">高標以上 × 10%<br>封頂 70 萬</div>
+  </div>
+  <div class="grid3" style="margin-top:14px">
+    <div class="ex" style="text-align:center">達到低標 2,500 萬<br><span class="big">33 萬</span><br><span class="eff">15 萬 ＋ 18 萬</span></div>
+    <div class="ex" style="text-align:center">達到高標 2,700 萬<br><span class="big">53 萬</span><br><span class="eff">33 萬 ＋ 20 萬</span></div>
+    <div class="ex" style="text-align:center">封頂<br><span class="big">70 萬</span><br><span class="eff">約 2,870 萬時達到</span></div>
+  </div>
+</div>
+
+<h3>新舊制比較</h3>
+<div class="card">
+  <div id="cchart"></div><div class="scrollhint">← 圖表可左右滑動 →</div>
+  <div class="legend">
+    <span><i style="background:#b7a3d3"></i>舊制（目標訂 2,700 萬）</span>
+    <span><i style="background:#7a4bb0"></i>舊制（目標訂 2,500 萬）</span>
+    <span><i style="background:#b45309"></i>新制（建議）</span>
+  </div>
+</div>
+<div class="card" style="padding:0;overflow-x:auto">
+<table>
+  <thead>
+    <tr><th>2027 業績</th><th class="num">較 2026 增量</th><th class="num">舊制<br><span class="eff">目標 2,700 萬</span></th><th class="num">舊制<br><span class="eff">目標 2,500 萬</span></th><th class="num">新制（建議）</th><th class="num">新制 − 舊制<br><span class="eff">對目標 2,500 萬</span></th><th class="num">新制占增量</th></tr>
+  </thead>
+  <tbody>
+    <tr style="color:var(--muted)"><td>2,000 萬（零成長）</td><td class="num">0</td><td class="num">22.5 萬</td><td class="num">26.25 萬</td><td class="num"><b>0</b></td><td class="num">−26.25 萬</td><td class="num">—</td></tr>
+    <tr style="color:var(--muted)"><td>2,250 萬</td><td class="num">250 萬</td><td class="num">26.25 萬</td><td class="num">28.5 萬</td><td class="num"><b>12.5 萬</b></td><td class="num">−16 萬</td><td class="num">5.0%</td></tr>
+    <tr style="color:var(--muted)"><td>2,400 萬</td><td class="num">400 萬</td><td class="num">26.25 萬</td><td class="num">28.5 萬</td><td class="num"><b>24 萬</b></td><td class="num">−4.5 萬</td><td class="num">6.0%</td></tr>
+    <tr><td>2,450 萬（交叉點）</td><td class="num">450 萬</td><td class="num">28.5 萬</td><td class="num">28.5 萬</td><td class="num"><b>28.5 萬</b></td><td class="num">0</td><td class="num">6.3%</td></tr>
+    <tr style="background:#faf7fd"><td><b>2,500 萬（低標）</b></td><td class="num">500 萬</td><td class="num">28.5 萬</td><td class="num">30 萬</td><td class="num"><b>33 萬</b></td><td class="num" style="color:#0f7a6c"><b>＋3 萬</b></td><td class="num">6.6%</td></tr>
+    <tr><td>2,600 萬</td><td class="num">600 萬</td><td class="num">28.5 萬</td><td class="num">32.4 萬</td><td class="num"><b>43 萬</b></td><td class="num" style="color:#0f7a6c"><b>＋10.6 萬</b></td><td class="num">7.2%</td></tr>
+    <tr style="background:#fff4e5"><td><b>2,700 萬（高標）</b></td><td class="num">700 萬</td><td class="num">30 萬</td><td class="num">34.8 萬</td><td class="num"><b>53 萬</b></td><td class="num" style="color:#0f7a6c"><b>＋18.2 萬</b></td><td class="num">7.6%</td></tr>
+    <tr><td>2,900 萬（超標）</td><td class="num">900 萬</td><td class="num">34.4 萬</td><td class="num">39.6 萬</td><td class="num"><b>70 萬（封頂）</b></td><td class="num" style="color:#0f7a6c"><b>＋30.4 萬</b></td><td class="num">7.8%</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="note">舊制以現行規則計算（年度基底 30 萬、件數達成率假設與營業額相同、偏科係數 1.0）。表中「新制 − 舊制」以對新制較不利的目標 2,500 萬來比；若舊制目標訂 2,700 萬，新制的優勢更大（低標多 4.5 萬、高標多 23 萬）。</p>
+
+<h3>讓主管「有感」的六個設計</h3>
+<div class="grid2">
+  <div class="card"><b>1. 達標就比舊制多拿</b><br>低標 33 萬 &gt; 舊制 30 萬；高標 53 萬 &gt; 舊制 34.8 萬。主管第一眼看到的是「做到目標，新制領得更多」。</div>
+  <div class="card"><b>2. 越接近目標，每塊錢越值錢</b><br>分潤率 5% → 9% → 10% 逐段提高。超過低標後每多 100 萬業績多拿 10 萬，舊制同一段只多約 2.4 萬，衝高標的動機明顯。</div>
+  <div class="card"><b>3. 每季依累計增量發放，不倒扣</b><br>第 N 季發放 ＝ 年初至今累計應得 − 已發金額，不足記 0，不會出現舊制年底退 10 萬的情況。建議每季先發 80%、保留 20% 到年底，用來扣抵流失。</div>
+  <div class="card"><b>4. 每月公布進度：已增量多少、已賺多少</b><br>給主管一張簡單的進度表：目前增量、距離低標／高標還差多少、對應獎金。看得到的錢才有激勵效果。</div>
+  <div class="card"><b>5. 2027 轉換期保底</b><br>2027 業績只要不低於 2,000 萬（沒有衰退），新制金額若低於舊制，補到舊制的 80%（約 21～22.8 萬）。2028 取消保底，讓主管有一年時間適應。</div>
+  <div class="card"><b>6. 搭配管理指標加減碼（第二年再加）</b><br>新人轉正率、組員留任、空租率等指標 ±10%～20%。第一年先讓主管熟悉增量制，指標資料也需要時間建立。</div>
+</div>
+
+<h3>公司成本檢查</h3>
+<div class="card">
+  <ul style="margin:0;padding-left:20px">
+    <li>新制獎金約占增量業績的 <b>6.6%（低標）～7.6%（高標）</b>；舊制在高標時約為 5.0%。</li>
+    <li>以假設的增量毛利率 40% 估算：高標時主管獎金約占增量毛利的 19%（53 萬 ÷ 280 萬）。實際比例請用財報上業務處的毛利率確認，若毛利率較低，可把第三段 10% 調為 8%（高標時降為 49 萬，仍比舊制多約 14 萬）。</li>
+    <li>業績若只有 2,000～2,450 萬，新制的公司成本比舊制低，等於把錢從「沒成長」移到「有成長」。</li>
+  </ul>
+</div>
+
+<h3>試算假設</h3>
+<div class="card">
+<ul style="margin:0;padding-left:20px">
+  <li><b>2026 基準：</b>約 2,000 萬（處長提供之今年業務處業績概數），12 月結帳後請換成實際數字。</li>
+  <li><b>增量：</b>以「2027 業績 − 2026 基準」計算，尚未扣除解約、未續約的流失；正式實施時應改用「淨新增帶財力」。</li>
+  <li><b>獎金對象：</b>以業務處總業績計算一份主管獎金；若有多位中階主管，建議各自以團隊增量套用同一套費率。</li>
+  <li>以上皆為年度應得金額，費率為建議值，需經處長與管理處確認。</li>
+</ul>
+</div>
+
+<!-- ================= 待確認 ================= -->
+<h2>十、整理時發現需與處長確認的地方</h2>
+<div class="card">
+<ol class="q">
+  <li><b>「帶財力」的定義</b>：2027 冠軍要改用帶財力計算，但口徑還沒寫清楚。是否等同實收營收（仲介費＋社宅費＋代管費）？包租是否以淨利潤計？</li>
+  <li><b>月冠軍／季冠軍</b>：簽呈與試算表都沒有現行規則（獎金金額、資格），需補現行版本，才能說明新舊差異。</li>
+  <li><b>社宅空租懲罰的起算日</b>：「起租天數」從哪天開始算？屋主簽約日、物件可出租日，還是接管日？</li>
+  <li><b>社宅空租懲罰的範圍</b>：只扣「媒合」部分，還是高專的成交獎金（開發費＋媒合費）全部適用？業務顧問的附件一提撥獎金是否同樣打折？</li>
+  <li><b>社宅空租懲罰的合法性</b>：建議寫成「獎金發放條件」，不要寫成罰款，並請則斌確認。</li>
+  <li><b>包租月利潤公式</b>：原文「終端租金之空窗期的 20%」語意不清，建議改寫成可直接套算的公式。</li>
+  <li><b>係數 0.95</b>：高專公式皆 × 0.95，文件未說明原因（稅費？管理費？），對外說明時建議註明。</li>
+  <li><b>顧問里程碑獎金 8%</b>：是以「入職 3 個月累積業績總額」為基礎一次提撥，還是僅超過 30 萬的部分？</li>
+  <li><b>簽呈編號</b>：掃描檔由「三、」直接跳到「五、擬辦」，缺第「四」點，請確認是否漏頁。</li>
+  <li><b>主管目標季分配不一致</b>：規則頁件數為 Q1 36／Q2 50／Q3 50／Q4 44；分季試算頁為 40／50／45／45，營業額季目標合計 2,510 萬（≠ 年目標 2,610 萬）。</li>
+</ol>
+</div>
+
+</div>
+
+<script>
+// 綜合達成率 → 季獎金 階梯圖（資料來源：主管獎金規則「倍率速查」）
+(function(){
+  const rows=[["<50%",0],["50%",0.15],["55%",0.15],["60%",0.4],["65%",0.5],["70%",0.75],["75%",0.75],["80%",0.875],["85%",0.875],["90%",0.95],["95%",0.95],
+    ["100%",1.0],["105%",1.1],["110%",1.2],["115%",1.3],["120%",1.4],["125%",1.5],["130%",1.6],["135%",1.7],["140%",1.8],["145%",1.9],["150%+",2.0]];
+  const W=1000,H=300,pl=44,pr=10,pt=26,pb=42,n=rows.length,bw=(W-pl-pr)/n,max=2.0;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="綜合達成率對應季獎金">`;
+  [0,0.5,1,1.5,2].forEach(v=>{const y=pt+(H-pt-pb)*(1-v/max);
+    s+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#e3e7ec"/><text x="${pl-6}" y="${y+4}" font-size="11" text-anchor="end" fill="#5b6675">${v.toFixed(1)}x</text>`;});
+  rows.forEach((r,i)=>{const [lab,m]=r,x=pl+i*bw+3,w=bw-6,h=(H-pt-pb)*m/max,y=H-pb-h;
+    const col=m===0?"#c9cfd6":(m<1?"#b7a3d3":"#7a4bb0");
+    s+=`<rect x="${x}" y="${y}" width="${w}" height="${Math.max(h,2)}" rx="2" fill="${col}"><title>${lab}：倍率 ${m}，季獎金 ${(75000*m).toLocaleString()} 元</title></rect>`;
+    s+=`<text x="${x+w/2}" y="${y-5}" font-size="10" text-anchor="middle" fill="#1f2a37">${m===0?"0":(75000*m/10000).toFixed(m*75000%1000?2:1).replace(/\.0+$/,"")+"萬"}</text>`;
+    s+=`<text x="${x+w/2}" y="${H-pb+16}" font-size="11" text-anchor="middle" fill="#5b6675">${lab}</text>`;});
+  s+=`<text x="${pl}" y="${H-6}" font-size="11" fill="#5b6675">綜合達成率（柱上數字＝季獎金；滑鼠移上可看倍率）</text></svg>`;
+  document.getElementById("mchart").innerHTML=s;
+})();
+// 2027 舊制 vs 新制 年度獎金（單位：元）
+(function(){
+  const d=[["2,000萬\n零成長",225000,262500,0],["2,250萬",262500,285000,125000],["2,400萬",262500,285000,240000],["2,500萬\n低標",285000,300000,330000],["2,600萬",285000,324000,430000],["2,700萬\n高標",300000,348000,530000],["2,900萬\n超標",344400,396000,700000]];
+  const cols=["#b7a3d3","#7a4bb0","#b45309"],W=1000,H=320,pl=48,pr=10,pt=24,pb=48,max=800000,gw=(W-pl-pr)/d.length,bw=(gw-28)/3;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="2027 主管獎金舊制與新制比較">`;
+  [0,200000,400000,600000,800000].forEach(v=>{const y=pt+(H-pt-pb)*(1-v/max);
+    s+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="${v===300000?'#9aa3ad':'#e3e7ec'}" ${v===300000?'stroke-dasharray="4 3"':''}/><text x="${pl-6}" y="${y+4}" font-size="11" text-anchor="end" fill="#5b6675">${v/10000}萬</text>`;});
+  d.forEach((r,i)=>{const gx=pl+i*gw+14;
+    for(let k=0;k<3;k++){const v=r[k+1],h=(H-pt-pb)*v/max,x=gx+k*bw,y=H-pb-h;
+      s+=`<rect x="${x+1}" y="${y}" width="${bw-2}" height="${Math.max(h,1.5)}" rx="2" fill="${cols[k]}"><title>${(v).toLocaleString()} 元</title></rect>`;
+      s+=`<text x="${x+bw/2}" y="${y-4}" font-size="10" text-anchor="middle" fill="#1f2a37">${(v/10000).toFixed(1).replace(/\.0$/,"")}</text>`;}
+    r[0].split("\n").forEach((t,j)=>{s+=`<text x="${gx+1.5*bw}" y="${H-pb+16+j*14}" font-size="12" text-anchor="middle" fill="${j?'#5b6675':'#1f2a37'}">${t}</text>`;});
+  });
+  s+=`</svg>`;
+  document.getElementById("cchart").innerHTML=s;
+})();
+</script>
+</body>
+</html>
